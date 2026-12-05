@@ -102,6 +102,64 @@
   @media (prefers-reduced-motion: reduce) {
     .hero-track { transition: none; }
   }
+
+  /* ============ Section 2: Shop by Dryfruits (cloned motion from ministryofnuts.in, Kokan Origin brand) ============ */
+  .shop-by { background: #fff; }
+  .shop-by-title { text-align: center; }
+  .shop-by-title h2 {
+    font-size: 40px; font-weight: 400; line-height: 52px; color: var(--ink);
+    margin: 0 0 7.5px;
+  }
+  /* WOW-style reveal: hidden until the heading enters the viewport (offset 0), then a 1-frame visibility flip */
+  .shop-by-heading { visibility: hidden; }
+  .shop-by-heading.is-visible { visibility: visible; }
+  .shop-slider-box { padding: 0 25px; }
+  .shop-slider { position: relative; margin-bottom: 30px; }
+  .shop-list { overflow: hidden; position: relative; }
+  .shop-track {
+    display: flex; width: max-content;
+    transform: translateX(0);
+    transition: transform 500ms ease;
+    will-change: transform;
+  }
+  .shop-track.no-transition { transition: none; }
+  .shop-tile { flex: 0 0 auto; width: 232px; }
+  .shop-tile-inner { position: relative; overflow: hidden; }
+  .shop-tile img { width: 150px; height: auto; padding: 20px; margin: auto; }
+  .shop-tile-title { position: absolute; bottom: 0; width: 100%; }
+  .shop-tile-title h4 {
+    margin: auto; text-align: center;
+    font-size: 18px; font-weight: 500; line-height: 1.2;
+  }
+  .shop-tile-title.text-almond { color: #fba857; }
+  .shop-tile-title.text-cashew { color: #e9c584; }
+  .shop-tile-title.text-pista { color: #8bc06e; }
+  .shop-tile-title.text-walnut { color: #e19a49; }
+  .shop-tile-title.text-anjeer { color: #dfae8a; }
+  .shop-tile-title.text-raisins { color: #ec9f55; }
+  .shop-tile-title.text-dates { color: #98797f; }
+  /* Arrows: 30px round white buttons, 1px black border, centred on the slider with the reference's
+     top:50% + margin-top:-10px quirk (sits 5px below true centre, exactly like the reference) */
+  .shop-arrow {
+    position: absolute; top: 50%; margin-top: -10px;
+    width: 30px; height: 30px; padding: 0;
+    background: #fff; border: 1px solid #000; border-radius: 100%;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    z-index: 2; font-size: 0; line-height: 0;
+  }
+  .shop-arrow svg { width: 9px; height: 14px; }
+  .shop-prev { left: 0; }
+  .shop-next { right: 0; }
+
+  @media (max-width: 767px) {
+    /* Reference: WOW reveal is disabled on phones (everything visible) and arrows sit outside the slider */
+    .shop-by-heading { visibility: visible !important; }
+    .shop-prev { left: -25px; }
+    .shop-next { right: -25px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .shop-track { transition: none; }
+  }
 </style>
 </head>
 <body>
@@ -178,7 +236,135 @@
   </div>
 </section>
 
-<!-- Later sections go here (Section 2: Shop by Dryfruits, ...) -->
+<!-- ================= Section 2: Shop by Dryfruits ================= -->
+
+<section class="shop-by" id="shop-by-dryfruits" aria-label="Shop by dry fruits">
+  <div class="shop-by-title"><h2 class="shop-by-heading">Shop by Dryfruits</h2></div>
+  <div class="shop-slider-box">
+    <div class="shop-slider" id="shopSlider">
+      <button class="shop-arrow shop-prev" type="button" aria-label="Previous"><svg viewBox="0 0 9 14" aria-hidden="true"><path d="M8 1L2 7l6 6" stroke="#000" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="shop-list">
+        <div class="shop-track" id="shopTrack">
+          <div class="shop-tile"><div class="shop-tile-inner"><a href="#"><img src="assets/cat-almonds.jpg" alt="Almond" width="150"><div class="shop-tile-title text-almond"><h4>Buy Almond</h4></div></a></div></div>
+          <div class="shop-tile"><div class="shop-tile-inner"><a href="#"><img src="assets/cat-cashews.jpg" alt="Cashew" width="150"><div class="shop-tile-title text-cashew"><h4>Buy Cashews</h4></div></a></div></div>
+          <div class="shop-tile"><div class="shop-tile-inner"><a href="#"><img src="assets/cat-pistachios.jpg" alt="Pistachio" width="150"><div class="shop-tile-title text-pista"><h4>Buy Pistachio</h4></div></a></div></div>
+          <div class="shop-tile"><div class="shop-tile-inner"><a href="#"><img src="assets/cat-walnuts.jpg" alt="Walnut" width="150"><div class="shop-tile-title text-walnut"><h4>Buy Walnut</h4></div></a></div></div>
+          <div class="shop-tile"><div class="shop-tile-inner"><a href="#"><img src="assets/cat-anjeer.jpg" alt="Dried Anjeer" width="150"><div class="shop-tile-title text-anjeer"><h4>Buy Dried Anjeer</h4></div></a></div></div>
+          <div class="shop-tile"><div class="shop-tile-inner"><a href="#"><img src="assets/cat-raisins.jpg" alt="Raisins" width="150"><div class="shop-tile-title text-raisins"><h4>Buy Raisins</h4></div></a></div></div>
+          <div class="shop-tile"><div class="shop-tile-inner"><a href="#"><img src="assets/cat-dates.jpg" alt="Dates" width="150"><div class="shop-tile-title text-dates"><h4>Buy Dates</h4></div></a></div></div>
+        </div>
+      </div>
+      <button class="shop-arrow shop-next" type="button" aria-label="Next"><svg viewBox="0 0 9 14" aria-hidden="true"><path d="M1 1l6 6-6 6" stroke="#000" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Section 2 slider — clones the reference Slick 1.5.7 behaviour (spec.md):
+  // 6 visible tiles (2 below 768px), arrow click moves one tile width (232px at 1440px),
+  // transition 500ms ease, infinite loop via cloned tiles, no autoplay, no dots.
+  (function () {
+    var track = document.getElementById('shopTrack');
+    var slider = document.getElementById('shopSlider');
+    var prevBtn = document.querySelector('.shop-prev');
+    var nextBtn = document.querySelector('.shop-next');
+    var heading = document.querySelector('.shop-by-heading');
+    var REAL = 7;
+    var DURATION = 500;
+    var index = 0;                 // 0..6, real tile at the left edge
+    var animating = false;
+    var builtFor = 0;              // slidesToShow the clones were built for
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function slidesToShow() { return window.innerWidth <= 767 ? 2 : 6; }
+    function slideWidth() { return Math.ceil(slider.getBoundingClientRect().width / slidesToShow()); }
+
+    // Build the loop clones Slick-style: last N real tiles prepended, first N appended.
+    function buildClones() {
+      var n = slidesToShow();
+      if (n === builtFor) return;
+      var real = [];
+      var i, node;
+      for (i = 0; i < track.children.length; i++) {
+        node = track.children[i];
+        if (!node.hasAttribute('data-clone')) real.push(node);
+      }
+      for (i = track.children.length - 1; i >= 0; i--) {
+        if (track.children[i].hasAttribute('data-clone')) track.removeChild(track.children[i]);
+      }
+      var fragBefore = document.createDocumentFragment();
+      var fragAfter = document.createDocumentFragment();
+      for (i = REAL - n; i < REAL; i++) {
+        node = real[i].cloneNode(true);
+        node.setAttribute('data-clone', '');
+        node.setAttribute('aria-hidden', 'true');
+        node.querySelector('a').setAttribute('tabindex', '-1');
+        fragBefore.appendChild(node);
+      }
+      for (i = 0; i < n; i++) {
+        node = real[i].cloneNode(true);
+        node.setAttribute('data-clone', '');
+        node.setAttribute('aria-hidden', 'true');
+        node.querySelector('a').setAttribute('tabindex', '-1');
+        fragAfter.appendChild(node);
+      }
+      track.insertBefore(fragBefore, track.firstChild);
+      track.appendChild(fragAfter);
+      // Size every tile (Slick sets explicit pixel widths, ceil(listWidth / slidesToShow)).
+      for (i = 0; i < track.children.length; i++) {
+        track.children[i].style.width = slideWidth() + 'px';
+      }
+      builtFor = n;
+    }
+    function goTo(i, animate) {
+      if (!animate || reduced) track.classList.add('no-transition');
+      track.style.transform = 'translateX(' + (-(slidesToShow() + i) * slideWidth()) + 'px)';
+      if (!animate || reduced) { void track.offsetWidth; track.classList.remove('no-transition'); }
+    }
+    function step(dir) {
+      if (animating) return;
+      animating = true;
+      index += dir;
+      goTo(index, true);
+      setTimeout(function () {
+        if (index >= REAL) { index = 0; goTo(0, false); }
+        if (index < 0) { index = REAL - 1; goTo(REAL - 1, false); }
+        animating = false;
+      }, reduced ? 0 : DURATION);
+    }
+    prevBtn.addEventListener('click', function () { step(-1); });
+    nextBtn.addEventListener('click', function () { step(1); });
+
+    // Heading reveal — clones WOW.js (offset 0): hidden until the heading enters
+    // the viewport, then a 1-frame visibility flip. On phones the reference shows it always.
+    if (reduced || window.innerWidth <= 767) {
+      heading.classList.add('is-visible');
+    } else if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { heading.classList.add('is-visible'); io.disconnect(); }
+        });
+      }, { threshold: 0, rootMargin: '0px' });
+      io.observe(heading);
+    } else {
+      heading.classList.add('is-visible');
+    }
+
+    function layout() {
+      var n = slidesToShow();
+      if (n !== builtFor) { index = 0; buildClones(); }
+      goTo(index, false);
+    }
+    window.addEventListener('resize', layout);
+    // Capture hooks (used by reanimate verification).
+    window.__shopGoTo = goTo;
+    window.__shopReset = function () { index = 0; goTo(0, false); };
+    buildClones();
+    layout();
+  })();
+</script>
+
+<!-- Later sections go here (Section 3: New Arrivals, ...) -->
 
 <script>
   // Hero slider — clones the reference Swiper behaviour (spec.md):
@@ -215,5 +401,6 @@
     start();
   })();
 </script>
+
 </body>
 </html>
