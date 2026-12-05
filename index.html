@@ -23,11 +23,13 @@
   a { text-decoration: none; color: inherit; }
   img { display: block; }
 
-  /* --- Announcement bar: full width, 48px, ochre --- */
+  /* --- Announcement bar: full width, 48px, ochre ---
+     min-height (not fixed height) so the text can wrap to 2 lines on narrow
+     phones without clipping; it stays 48px at every width measured. */
   .announce {
-    height: 48px; background: var(--ochre); color: #fff;
+    min-height: 48px; background: var(--ochre); color: #fff;
     display: flex; align-items: center; justify-content: center;
-    font-size: 13px; font-weight: 400; letter-spacing: .4px; text-align: center; padding: 0 16px;
+    font-size: 13px; font-weight: 400; letter-spacing: .4px; text-align: center; padding: 6px 16px;
   }
 
   /* --- Header: white, 96px --- */
@@ -53,17 +55,31 @@
   .header-icons a { display: flex; align-items: center; color: var(--ink); position: relative; }
   .header-icons svg { width: 22px; height: 22px; }
   .bag-count { position: absolute; top: -4px; right: -8px; font-size: 11px; font-weight: 600; }
+  /* Hamburger: hidden on desktop. The reference switches to a hamburger header
+     below 992px (its desktop header is `d-none d-lg-block`, its mobile header
+     `d-flex d-lg-none` with a menu button, logo left, search + bag right). */
+  .menu-toggle {
+    display: none; align-items: center; justify-content: center;
+    width: 44px; height: 44px; margin-left: -10px;
+    background: none; border: none; cursor: pointer; color: var(--ink); flex: 0 0 auto;
+  }
+  .menu-toggle svg { width: 24px; height: 24px; }
 
-  /* --- Hero slider: 1440 x 488 band, overflow hidden --- */
+  /* --- Hero slider: 1440 x 488 band, overflow hidden ---
+     Slides are flex-basis 100% OF THE HERO (track is 100% wide), never 100vw:
+     on real Windows Chrome 100vw is wider than the visible hero by the classic
+     scrollbar width, so every transition overshot, and above 1440px the old
+     max-width:1440px left a gap on the right. The JS measures the slide's own
+     rect, so the loop math is unchanged. */
   .hero { position: relative; height: 488px; overflow: hidden; background: #f6efe3; }
   .hero-track {
-    display: flex; height: 100%; width: max-content;
+    display: flex; height: 100%; width: 100%;
     transform: translateX(0);
     transition: transform 330ms cubic-bezier(0.4, 0, 0.2, 1);
     will-change: transform;
   }
   .hero-track.no-transition { transition: none; }
-  .hero-slide { position: relative; width: 100vw; max-width: 1440px; height: 488px; flex: 0 0 auto; overflow: hidden; }
+  .hero-slide { position: relative; flex: 0 0 100%; height: 488px; overflow: hidden; }
   .hero-slide > img { width: 100%; height: 100%; object-fit: cover; }
   .slide-copy { position: absolute; z-index: 2; text-shadow: 0 1px 14px rgba(0,0,0,.16); }
   .slide-copy .eyebrow { font-family: Georgia, 'Times New Roman', serif; font-style: italic; font-size: 28px; line-height: 1.2; }
@@ -92,12 +108,46 @@
 
   @media (max-width: 900px) {
     .site-header { padding: 0 18px; }
-    .site-nav { display: none; }
     .hero, .hero-slide { height: 340px; }
     .slide-copy h1 { font-size: 34px; }
     .slide-copy .eyebrow { font-size: 20px; }
     .slide-copy--left { left: 24px; right: 24px; max-width: none; }
     .slide-copy--center { top: 14px; }
+  }
+  /* Tablet/mobile header (reference: hamburger below 992px). The centred nav
+     becomes a dropdown panel under the header; the hamburger toggles it. The
+     reference mobile header shows search + bag only, so the account icon hides. */
+  @media (max-width: 991px) {
+    .site-header { justify-content: flex-start; gap: 12px; }
+    .header-icons { margin-left: auto; }
+    .header-icons a[aria-label="Account"] { display: none; }
+    .menu-toggle { display: flex; }
+    .site-nav {
+      display: none; position: absolute; top: 100%; left: 0; right: 0;
+      transform: none; background: #fff; z-index: 20;
+      box-shadow: 0 12px 24px rgba(0,0,0,.14); border-top: 1px solid #eee;
+    }
+    .site-nav.open { display: block; }
+    .site-nav ul { flex-direction: column; gap: 0; }
+    .site-nav li { border-top: 1px solid #f0ede8; }
+    .site-nav li:first-child { border-top: none; }
+    .site-nav a { display: block; padding: 14px 20px; }
+    .site-nav a.active { border-bottom-color: transparent; color: var(--ochre); }
+  }
+  /* Mobile hero copy (<=767px, the reference's mobile-banner breakpoint):
+     the reference serves a separate square mobile poster with its headline
+     baked in, so it has no HTML copy over the product at all. The clone keeps
+     its HTML copy but gives it safe side padding (slide 1's sub-line ran
+     edge-to-edge), a slightly smaller sub, and a soft cream scrim behind the
+     centred copy so the text no longer sits on the busy jar tops. */
+  @media (max-width: 767px) {
+    .slide-copy--center { padding: 0 20px; }
+    .slide-copy--center .sub { font-size: 15px; }
+    .slide-copy--center::before {
+      content: ""; position: absolute; left: 0; right: 0; top: -14px; bottom: -20px;
+      background: linear-gradient(rgba(255,251,240,.82), rgba(255,251,240,.55) 55%, rgba(255,251,240,0));
+      z-index: -1;
+    }
   }
   @media (prefers-reduced-motion: reduce) {
     .hero-track { transition: none; }
@@ -166,9 +216,25 @@
      Geometry (live capture, 1440x900): container padding 0 72px; page-width padding 0 16px;
      title-bar padding 20px 0; h2 40px/52px; h3 17px/26px; 4 columns, pitch 332px (16px gutters);
      card 300x483 (image 300x300 + details 183); button 300x37 #FEDA12 at card bottom.
-     Section height = title-bar + grid row - 30px (grid row margin-bottom -30px, like the reference). */
+     Section height = title-bar + grid row - 30px (grid row margin-bottom -30px, like the reference).
+     Container + columns follow the reference theme's Bootstrap grid exactly:
+     .container max-width 720px at 768-991px, 960px at 992-1199px, 100% with 5% side
+     padding at >=1200px (5% of 1440 = 72px, the verified desktop padding); the
+     .four_columns items are 50% below 768px, 33.333% at 768-991px (3 columns),
+     25% at >=992px (4 columns). The old code kept 4 columns with 72px padding at
+     tablet widths, which squeezed cards to ~137px of content and wrapped titles
+     to 6-7 lines with "Price -" split from its amount. */
   .feat-prod { background: #fff; }
-  .feat-container { padding: 0 72px; }
+  .feat-container { max-width: 100%; margin: 0 auto; padding: 0 16px; }
+  @media (min-width: 768px) and (max-width: 991px) {
+    .feat-container { max-width: 720px; }
+  }
+  @media (min-width: 992px) and (max-width: 1199px) {
+    .feat-container { max-width: 960px; }
+  }
+  @media (min-width: 1200px) {
+    .feat-container { padding: 0 5%; }
+  }
   .feat-row { display: flex; margin: 0 -16px; }
   .feat-page { flex: 1 1 auto; min-width: 0; padding: 0 16px; position: relative; }
   .feat-titlebar { padding: 20px 0; text-align: center; }
@@ -222,6 +288,12 @@
     transition: color .15s ease-in-out, background-color .15s ease-in-out;
   }
 
+  /* Tablet 768-991px: 3 columns, like the reference theme's .four_columns
+     (33.333% at min-width 768px, 25% only from 992px). This rule must sit AFTER
+     the base .feat-item rule above, or the later 25% rule wins the cascade. */
+  @media (min-width: 768px) and (max-width: 991px) {
+    .feat-item { flex: 0 0 33.333333%; max-width: 33.333333%; }
+  }
   @media (max-width: 767px) {
     /* Reference (live probe, 390px): 2-up grid, container padding 0 10px, item padding 0 7px,
        h2 stays 40px/52px, title 12px/15.6px, price stays 15px/24px, button 11px/16.5px 33px tall,
@@ -254,6 +326,7 @@
 <div class="announce">Farm-fresh dry fruits from the Konkan &mdash; delivered across India</div>
 
 <header class="site-header" id="site-header">
+  <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="mainNav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <a class="logo" href="#" aria-label="Kokan Origin home">
     <svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true">
       <circle cx="24" cy="24" r="22" fill="#1d4d2b"/>
@@ -263,7 +336,7 @@
     </svg>
     <span class="logo-text"><span class="logo-line1">KOKAN</span><span class="logo-line2">ORIGIN</span></span>
   </a>
-  <nav class="site-nav" aria-label="Main">
+  <nav class="site-nav" id="mainNav" aria-label="Main">
     <ul>
       <li><a href="#" class="active">Home</a></li>
       <li><a href="#">Shop</a></li>
@@ -346,7 +419,9 @@
 
 <script>
   // Section 2 slider — clones the reference Slick 1.5.7 behaviour (spec.md):
-  // 6 visible tiles (2 below 768px), arrow click moves one tile width (232px at 1440px),
+  // 6 visible tiles (2 below 768px; 4 at 768-991px, see slidesToShow() — the
+  // reference shows 6 clipped tiles at tablet widths, the clone shows 4 clean
+  // ones instead), arrow click moves one tile width (232px at 1440px),
   // transition 500ms ease, infinite loop via cloned tiles, no autoplay, no dots.
   (function () {
     var track = document.getElementById('shopTrack');
@@ -361,7 +436,18 @@
     var builtFor = 0;              // slidesToShow the clones were built for
     var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    function slidesToShow() { return window.innerWidth <= 767 ? 2 : 6; }
+    function slidesToShow() {
+      // Reference Slick: 6 desktop, 2 below its 768px breakpoint. The reference
+      // shows 6 clipped 129px tiles at 820px too (measured on its own rendered
+      // page) — i.e. the reference itself is broken there. So the clone keeps
+      // the reference's bands at desktop/mobile but shows 4 tiles at 768-991px,
+      // where the 150px tile images fit whole (192px tiles at 820px) and every
+      // label stays on one line. Deliberate improvement over the reference.
+      var w = window.innerWidth;
+      if (w <= 767) return 2;
+      if (w <= 991) return 4;
+      return 6;
+    }
     function slideWidth() { return Math.ceil(slider.getBoundingClientRect().width / slidesToShow()); }
 
     // Build the loop clones Slick-style: last N real tiles prepended, first N appended.
@@ -640,6 +726,38 @@
     }
     // Capture hook (used by reanimate verification).
     window.__featShowAll = showAll;
+  })();
+</script>
+
+<script>
+  // Mobile nav (below 992px, like the reference's hamburger header): the
+  // hamburger toggles the nav dropdown; it closes on link click, Escape,
+  // outside tap, or when the viewport grows back to desktop.
+  (function () {
+    var toggle = document.querySelector('.menu-toggle');
+    var nav = document.getElementById('mainNav');
+    if (!toggle || !nav) return;
+    function setOpen(open) {
+      nav.classList.toggle('open', open);
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+    }
+    toggle.addEventListener('click', function (e) {
+      e.stopPropagation();
+      setOpen(!nav.classList.contains('open'));
+    });
+    nav.addEventListener('click', function (e) {
+      if (e.target.closest('a')) setOpen(false);
+    });
+    document.addEventListener('click', function (e) {
+      if (!nav.contains(e.target)) setOpen(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') setOpen(false);
+    });
+    window.addEventListener('resize', function () {
+      if (window.innerWidth > 991) setOpen(false);
+    });
   })();
 </script>
 
