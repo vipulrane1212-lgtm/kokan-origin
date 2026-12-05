@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kokan Origin | Premium Dry Fruits</title>
+<meta name="description" content="Kokan Origin — premium cashews, almonds, makhana and dry fruits from the Konkan coast, delivered across India.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* ============ Section 1: header + hero (cloned motion from ministryofnuts.in, Kokan Origin brand) ============ */
+  :root {
+    --ink: #1b1b1b;
+    --ochre: #ca7b1e;
+    --green: #1d4d2b;
+    --rust: #9a3412;
+    --cream: #fde68a;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { background: #fff; }
+  body { font-family: 'Poppins', 'Helvetica Neue', Arial, sans-serif; color: var(--ink); font-size: 15px; -webkit-font-smoothing: antialiased; }
+  a { text-decoration: none; color: inherit; }
+  img { display: block; }
+
+  /* --- Announcement bar: full width, 48px, ochre --- */
+  .announce {
+    height: 48px; background: var(--ochre); color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 400; letter-spacing: .4px; text-align: center; padding: 0 16px;
+  }
+
+  /* --- Header: white, 96px --- */
+  .site-header {
+    height: 96px; background: #fff;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 40px; position: relative; z-index: 10;
+  }
+  .logo { display: flex; align-items: center; gap: 10px; flex: 0 0 auto; }
+  .logo-mark { width: 44px; height: 44px; flex: 0 0 auto; }
+  .logo-text { line-height: 1.05; letter-spacing: 1px; }
+  .logo-text .logo-line1 { display: block; font-weight: 800; font-size: 22px; color: var(--green); letter-spacing: 2px; }
+  .logo-text .logo-line2 { display: block; font-weight: 600; font-size: 12px; color: var(--ochre); letter-spacing: 5px; }
+  .site-nav { position: absolute; left: 50%; transform: translateX(-50%); }
+  .site-nav ul { display: flex; gap: 34px; list-style: none; }
+  .site-nav a {
+    font-size: 13px; font-weight: 400; letter-spacing: 1.2px; text-transform: uppercase;
+    color: var(--ink); padding: 6px 2px; border-bottom: 2px solid transparent;
+  }
+  .site-nav a:hover { color: var(--ochre); }
+  .site-nav a.active { border-bottom-color: var(--ink); }
+  .header-icons { display: flex; align-items: center; gap: 26px; flex: 0 0 auto; }
+  .header-icons a { display: flex; align-items: center; color: var(--ink); position: relative; }
+  .header-icons svg { width: 22px; height: 22px; }
+  .bag-count { position: absolute; top: -4px; right: -8px; font-size: 11px; font-weight: 600; }
+
+  /* --- Hero slider: 1440 x 488 band, overflow hidden --- */
+  .hero { position: relative; height: 488px; overflow: hidden; background: #f6efe3; }
+  .hero-track {
+    display: flex; height: 100%; width: max-content;
+    transform: translateX(0);
+    transition: transform 330ms cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: transform;
+  }
+  .hero-track.no-transition { transition: none; }
+  .hero-slide { position: relative; width: 100vw; max-width: 1440px; height: 488px; flex: 0 0 auto; overflow: hidden; }
+  .hero-slide > img { width: 100%; height: 100%; object-fit: cover; }
+  .slide-copy { position: absolute; z-index: 2; text-shadow: 0 1px 14px rgba(0,0,0,.16); }
+  .slide-copy .eyebrow { font-family: Georgia, 'Times New Roman', serif; font-style: italic; font-size: 28px; line-height: 1.2; }
+  .slide-copy h1 { font-weight: 800; font-size: 58px; line-height: 1.05; letter-spacing: 1px; margin: 4px 0 10px; }
+  .slide-copy .sub { font-size: 17px; font-weight: 400; letter-spacing: .3px; }
+  .slide-copy .btn {
+    display: inline-block; margin-top: 18px; background: var(--ochre); color: #fff;
+    font-size: 14px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase;
+    padding: 13px 32px; border-radius: 999px; border: none; cursor: pointer;
+    box-shadow: 0 6px 18px rgba(0,0,0,.22); text-shadow: none;
+  }
+  .slide-copy .btn:hover { background: #b06d18; }
+  /* Slide 1 (makhana): centred copy at the top, like the reference poster */
+  .slide-copy--center { left: 0; right: 0; top: 22px; text-align: center; }
+  .slide-copy--center .eyebrow { color: var(--green); }
+  .slide-copy--center h1 { color: var(--green); }
+  .slide-copy--center .sub { color: #23402c; font-weight: 600; }
+  /* Slides 2-3: copy on the left, vertically centred */
+  .slide-copy--left { left: 72px; top: 50%; transform: translateY(-50%); max-width: 560px; text-align: left; }
+  .slide-copy--left .eyebrow { color: #7c2d12; }
+  .slide-copy--left h1 { color: var(--rust); }
+  .slide-copy--left .sub { color: #5b3a29; font-weight: 600; }
+  .slide-copy--left--light .eyebrow { color: var(--cream); }
+  .slide-copy--left--light h1 { color: #fff; }
+  .slide-copy--left--light .sub { color: #f3e7d3; }
+
+  @media (max-width: 900px) {
+    .site-header { padding: 0 18px; }
+    .site-nav { display: none; }
+    .hero, .hero-slide { height: 340px; }
+    .slide-copy h1 { font-size: 34px; }
+    .slide-copy .eyebrow { font-size: 20px; }
+    .slide-copy--left { left: 24px; right: 24px; max-width: none; }
+    .slide-copy--center { top: 14px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-track { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= Section 1: header + hero ================= -->
+
+<div class="announce">Farm-fresh dry fruits from the Konkan &mdash; delivered across India</div>
+
+<header class="site-header" id="site-header">
+  <a class="logo" href="#" aria-label="Kokan Origin home">
+    <svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true">
+      <circle cx="24" cy="24" r="22" fill="#1d4d2b"/>
+      <path d="M24 10c-6 6-9 10-9 16a9 9 0 0 0 18 0c0-6-3-10-9-16z" fill="#f4ead5"/>
+      <path d="M24 14v20" stroke="#ca7b1e" stroke-width="2" stroke-linecap="round"/>
+      <path d="M24 22c-2.5-1.5-5-1.5-6.5 0M24 28c2.5-1.5 5-1.5 6.5 0" stroke="#ca7b1e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+    </svg>
+    <span class="logo-text"><span class="logo-line1">KOKAN</span><span class="logo-line2">ORIGIN</span></span>
+  </a>
+  <nav class="site-nav" aria-label="Main">
+    <ul>
+      <li><a href="#" class="active">Home</a></li>
+      <li><a href="#">Shop</a></li>
+      <li><a href="#">Our Story</a></li>
+      <li><a href="#">Gifting</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </nav>
+  <div class="header-icons">
+    <a href="#" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg></a>
+    <a href="#" aria-label="Account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"/></svg></a>
+    <a href="#" aria-label="Shopping bag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 12.2a1.5 1.5 0 0 1-1.5 1.3H7.7a1.5 1.5 0 0 1-1.5-1.3L5 8z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg><span class="bag-count">0</span></a>
+  </div>
+</header>
+
+<section class="hero homepage-slider-container" aria-label="Featured products">
+  <div class="hero-track swiper-wrapper" id="heroTrack">
+    <div class="hero-slide swiper-slide">
+      <img src="assets/hero-slide-1.jpg" alt="Three jars of Kokan Origin makhana — salted, pudina and peri peri — against the green Konkan hills">
+      <div class="slide-copy slide-copy--center">
+        <p class="eyebrow">Introducing</p>
+        <h1>KOKAN MAKHANA</h1>
+        <p class="sub">Roasted fox nuts in Salted, Pudina &amp; Peri Peri.</p>
+        <a class="btn" href="#">Shop Now</a>
+      </div>
+    </div>
+    <div class="hero-slide swiper-slide">
+      <img src="assets/hero-slide-2.jpg" alt="Three pouches of Kokan Origin flavoured cashews with roasted cashews">
+      <div class="slide-copy slide-copy--left">
+        <p class="eyebrow">Not just cashews</p>
+        <h1>FLAVOUR<br>EXPLOSION!</h1>
+        <p class="sub">Roasted cashews in bold, crave-worthy flavours.</p>
+        <a class="btn" href="#">Shop Now</a>
+      </div>
+    </div>
+    <div class="hero-slide swiper-slide">
+      <img src="assets/hero-slide-3.jpg" alt="A wooden bowl of premium Kokan Origin almonds">
+      <div class="slide-copy slide-copy--left slide-copy--left--light">
+        <p class="eyebrow">Premium California Almonds</p>
+        <h1>ALMONDS,<br>PERFECTED</h1>
+        <p class="sub">Handpicked, sun-ripened almonds &mdash; packed fresh at source.</p>
+        <a class="btn" href="#">Shop Now</a>
+      </div>
+    </div>
+    <!-- clone of slide 1: makes the 3 -> 1 loop seamless, like Swiper loop mode -->
+    <div class="hero-slide swiper-slide" aria-hidden="true">
+      <img src="assets/hero-slide-1.jpg" alt="">
+      <div class="slide-copy slide-copy--center">
+        <p class="eyebrow">Introducing</p>
+        <h1>KOKAN MAKHANA</h1>
+        <p class="sub">Roasted fox nuts in Salted, Pudina &amp; Peri Peri.</p>
+        <a class="btn" href="#" tabindex="-1">Shop Now</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Later sections go here (Section 2: Shop by Dryfruits, ...) -->
+
+<script>
+  // Hero slider — clones the reference Swiper behaviour (spec.md):
+  // auto-advance every 8000ms, slide transition 330ms cubic-bezier(0.4,0,0.2,1),
+  // translateX by exactly one slide width per step, seamless loop via a cloned first slide.
+  (function () {
+    var track = document.getElementById('heroTrack');
+    var slides = track.children.length;          // 4: 3 real + 1 clone
+    var index = 0;
+    var timer = null;
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function slideWidth() { return track.children[0].getBoundingClientRect().width; }
+    function goTo(i, animate) {
+      if (!animate) track.classList.add('no-transition');
+      track.style.transform = 'translateX(' + (-i * slideWidth()) + 'px)';
+      if (!animate) { void track.offsetWidth; track.classList.remove('no-transition'); }
+    }
+    function tick() {
+      index += 1;
+      goTo(index, true);
+      if (index === slides - 1) {               // on the clone: silently jump back to real slide 1
+        setTimeout(function () { index = 0; goTo(0, false); }, 400);
+      }
+    }
+    function start() {
+      stop();
+      if (!reduced) timer = setInterval(tick, 8000);
+    }
+    function stop() { if (timer) { clearInterval(timer); timer = null; } }
+    // Capture hook: restart the slider from slide 1 (used by reanimate verification).
+    window.__restartSlider = function () { index = 0; goTo(0, false); start(); };
+    window.addEventListener('resize', function () { goTo(index, false); });
+    start();
+  })();
+</script>
+</body>
+</html>
