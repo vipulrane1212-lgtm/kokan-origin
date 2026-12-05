@@ -160,6 +160,91 @@
   @media (prefers-reduced-motion: reduce) {
     .shop-track { transition: none; }
   }
+
+  /* ============ Sections 3 & 4: Featured products (New Arrivals / Panchmeva) ============
+     Cloned layout + motion from ministryofnuts.in, Kokan Origin brand.
+     Geometry (live capture, 1440x900): container padding 0 72px; page-width padding 0 16px;
+     title-bar padding 20px 0; h2 40px/52px; h3 17px/26px; 4 columns, pitch 332px (16px gutters);
+     card 300x483 (image 300x300 + details 183); button 300x37 #FEDA12 at card bottom.
+     Section height = title-bar + grid row - 30px (grid row margin-bottom -30px, like the reference). */
+  .feat-prod { background: #fff; }
+  .feat-container { padding: 0 72px; }
+  .feat-row { display: flex; margin: 0 -16px; }
+  .feat-page { flex: 1 1 auto; min-width: 0; padding: 0 16px; position: relative; }
+  .feat-titlebar { padding: 20px 0; text-align: center; }
+  .feat-titlebar h2 {
+    font-size: 40px; font-weight: 400; line-height: 52px; color: var(--ink);
+    margin: 0 0 7px;
+  }
+  .feat-titlebar h3 {
+    font-size: 17px; font-weight: 400; line-height: 26px; color: var(--ink);
+    margin: 0 0 11px; padding-bottom: 0;
+  }
+  /* Mobile-only line breaks (hidden on desktop): the reference's wider Poppins
+     wraps the S4 heading to 3 lines on phones; the clone's font needs the same breaks. */
+  .m-br { display: none; }
+  /* WOW-style reveal: hidden until the heading enters the viewport (offset 0),
+     then a 1-frame visibility flip — NO fade, NO slide (the reference's computed
+     animation-name is "none"). On phones the reference shows it always. */
+  .feat-heading, .feat-subheading { visibility: hidden; }
+  .feat-heading.is-visible, .feat-subheading.is-visible { visibility: visible; }
+  .feat-grid { display: flex; flex-wrap: wrap; margin: 0 -16px -30px; }
+  .feat-item { flex: 0 0 25%; max-width: 25%; padding: 0 16px 30px; position: relative; display: flex; }
+  .feat-card { position: relative; display: flex; flex-direction: column; width: 100%; }
+  .feat-imgwrap { position: relative; }
+  .feat-zoom { overflow: hidden; }
+  .feat-zoom-inner { transition: margin .1s ease, transform .25s ease; }
+  .feat-zoom:hover .feat-zoom-inner { transform: scale(1.1); }
+  .feat-imglink { display: block; }
+  .feat-imglink img { width: 100%; height: auto; }
+  .feat-details { display: flex; flex-direction: column; justify-content: space-between; padding-top: 10px; flex: 1 1 auto; }
+  .feat-hptitle { padding: 15px; transition: all .2s ease-in-out; text-align: center; }
+  .feat-card:hover .feat-hptitle { opacity: .6; }
+  .feat-title {
+    display: block; font-size: 15px; line-height: 19.5px; font-weight: 400; color: var(--ink);
+    margin: 0 0 10px; padding: 3px 0; letter-spacing: .5px;
+  }
+  .feat-price {
+    display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end;
+    font-size: 15px; line-height: 24px; font-weight: 700; color: var(--ink);
+    margin: 0 0 10px; letter-spacing: .8px;
+  }
+  .feat-price > span { margin-right: 5px; }
+  .feat-mrp { flex-basis: 100%; text-align: center; }
+  .feat-addzone { padding: 15px; }
+  .feat-addtocart { position: absolute; left: 0; bottom: 13px; width: 100%; }
+  .feat-btn {
+    display: flex; align-items: center; justify-content: center;
+    width: 100%; height: 37px; padding: 8px 12px;
+    background: #feda12; color: #000; border: none; border-radius: 5px; cursor: pointer;
+    font-family: inherit; font-size: 14px; line-height: 21px; font-weight: 400;
+    letter-spacing: 2px; text-transform: uppercase;
+    transition: color .15s ease-in-out, background-color .15s ease-in-out;
+  }
+
+  @media (max-width: 767px) {
+    /* Reference (live probe, 390px): 2-up grid, container padding 0 10px, item padding 0 7px,
+       h2 stays 40px/52px, title 12px/15.6px, price stays 15px/24px, button 11px/16.5px 33px tall,
+       no WOW reveal. Grid row-gap 30px reproduces the measured 954px / 996px section heights. */
+    .feat-heading, .feat-subheading { visibility: visible !important; }
+    .feat-container { padding: 0 10px; }
+    .feat-row { margin: 0; }
+    .feat-grid { margin: 0 -9px 0; row-gap: 30px; }
+    .feat-item { flex: 0 0 50%; max-width: 50%; padding: 0 7px 15px; }
+    .feat-hptitle { padding: 15px 10px 10px; }
+    .feat-addtocart { bottom: 11px; }
+    .m-br { display: inline; }
+    /* The clone's Poppins renders ~5% wider than the reference's at 12px, which pushes
+       mobile product titles to 4 lines (reference: 3). -0.5px tracking restores 3 lines.
+       The reference's 3-line mobile title renders 45px tall, so line-height 15px (and no
+       vertical padding) on mobile to match it exactly. */
+    .feat-title { padding: 0; font-size: 12px; line-height: 15px; letter-spacing: -.5px; }
+    .feat-btn { height: 33px; font-size: 11px; line-height: 16.5px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .feat-zoom-inner { transition: none; }
+    .feat-hptitle { transition: none; }
+  }
 </style>
 </head>
 <body>
@@ -364,7 +449,199 @@
   })();
 </script>
 
-<!-- Later sections go here (Section 3: New Arrivals, ...) -->
+<!-- ================= Section 3: New Arrivals ================= -->
+
+<section class="feat-prod" id="new-arrivals" aria-label="New Arrivals">
+  <div class="feat-container">
+    <div class="feat-row">
+      <div class="feat-page">
+        <div class="feat-titlebar">
+          <h2 class="feat-heading">New Arrivals</h2>
+          <h3 class="feat-subheading">Get a taste of something new! Here we introduce our latest additions.</h3>
+        </div>
+        <div class="feat-grid">
+          <div class="feat-item">
+            <article class="feat-card">
+              <div class="feat-imgwrap">
+                <div class="feat-zoom"><div class="feat-zoom-inner">
+                  <a class="feat-imglink" href="#"><img src="assets/prod-almonds-1kg.jpg" alt="Premium California Almonds 1 KG (Badaam/Badam) FREE Container" width="300" height="300"></a>
+                </div></div>
+              </div>
+              <div class="feat-details">
+                <div class="feat-hptitle">
+                  <a class="feat-title" href="#">Premium California Almonds 1 KG (Badaam/Badam) FREE Container</a>
+                  <div class="feat-price"><span class="feat-money">Price - 1,599.00</span><br><span class="feat-mrp">(MRP Incl. all taxes)</span></div>
+                </div>
+                <div class="feat-addzone"></div>
+              </div>
+              <div class="feat-addtocart"><button class="feat-btn" type="button">Add to cart</button></div>
+            </article>
+          </div>
+          <div class="feat-item">
+            <article class="feat-card">
+              <div class="feat-imgwrap">
+                <div class="feat-zoom"><div class="feat-zoom-inner">
+                  <a class="feat-imglink" href="#"><img src="assets/prod-cashews-1kg.jpg" alt="Premium Cashews 1 KG (Whole Cashews/Kaju) FREE Container" width="300" height="300"></a>
+                </div></div>
+              </div>
+              <div class="feat-details">
+                <div class="feat-hptitle">
+                  <a class="feat-title" href="#">Premium Cashews 1 KG (Whole Cashews/Kaju) FREE Container</a>
+                  <div class="feat-price"><span class="feat-money">Price - 1,649.00</span><br><span class="feat-mrp">(MRP Incl. all taxes)</span></div>
+                </div>
+                <div class="feat-addzone"></div>
+              </div>
+              <div class="feat-addtocart"><button class="feat-btn" type="button">Add to cart</button></div>
+            </article>
+          </div>
+          <div class="feat-item">
+            <article class="feat-card">
+              <div class="feat-imgwrap">
+                <div class="feat-zoom"><div class="feat-zoom-inner">
+                  <a class="feat-imglink" href="#"><img src="assets/prod-pistachios-750g.jpg" alt="Roasted &amp; Salted Pistachio 750 Grams (Pista) | FREE Container" width="300" height="300"></a>
+                </div></div>
+              </div>
+              <div class="feat-details">
+                <div class="feat-hptitle">
+                  <a class="feat-title" href="#">Roasted &amp; Salted Pistachio 750 Grams (Pista) | FREE Container</a>
+                  <div class="feat-price"><span class="feat-money">Price - 2,200.00</span><br><span class="feat-mrp">(MRP Incl. all taxes)</span></div>
+                </div>
+                <div class="feat-addzone"></div>
+              </div>
+              <div class="feat-addtocart"><button class="feat-btn" type="button">Add to cart</button></div>
+            </article>
+          </div>
+          <div class="feat-item">
+            <article class="feat-card">
+              <div class="feat-imgwrap">
+                <div class="feat-zoom"><div class="feat-zoom-inner">
+                  <a class="feat-imglink" href="#"><img src="assets/prod-walnuts-650g.jpg" alt="Buy Premium Walnuts 650 Grams &amp; Get FREE Container (Akhrot)" width="300" height="300"></a>
+                </div></div>
+              </div>
+              <div class="feat-details">
+                <div class="feat-hptitle">
+                  <a class="feat-title" href="#">Buy Premium Walnuts 650 Grams &amp; Get FREE Container (Akhrot)</a>
+                  <div class="feat-price"><span class="feat-money">Price - 1,699.00</span><br><span class="feat-mrp">(MRP Incl. all taxes)</span></div>
+                </div>
+                <div class="feat-addzone"></div>
+              </div>
+              <div class="feat-addtocart"><button class="feat-btn" type="button">Add to cart</button></div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Section 4: Panchmeva - Pack of 5 Dryfruits ================= -->
+
+<section class="feat-prod" id="panchmeva" aria-label="Panchmeva - Pack of 5 Dryfruits">
+  <div class="feat-container">
+    <div class="feat-row">
+      <div class="feat-page">
+        <div class="feat-titlebar">
+          <h2 class="feat-heading">Panchmeva - <br class="m-br">Pack of 5 <br class="m-br">Dryfruits</h2>
+        </div>
+        <div class="feat-grid">
+          <div class="feat-item">
+            <article class="feat-card">
+              <div class="feat-imgwrap">
+                <div class="feat-zoom"><div class="feat-zoom-inner">
+                  <a class="feat-imglink" href="#"><img src="assets/pack-red.jpg" alt="Panchmeva - Family Pack Of 5 Premium Dry Fruits 750 Grams | Red" width="300" height="300"></a>
+                </div></div>
+              </div>
+              <div class="feat-details">
+                <div class="feat-hptitle">
+                  <a class="feat-title" href="#">Panchmeva - Family Pack Of 5 Premium Dry Fruits 750 Grams | Red</a>
+                  <div class="feat-price"><span class="feat-money">Price - 1,399.00</span><br><span class="feat-mrp">(MRP Incl. all taxes)</span></div>
+                </div>
+                <div class="feat-addzone"></div>
+              </div>
+              <div class="feat-addtocart"><button class="feat-btn" type="button">Add to cart</button></div>
+            </article>
+          </div>
+          <div class="feat-item">
+            <article class="feat-card">
+              <div class="feat-imgwrap">
+                <div class="feat-zoom"><div class="feat-zoom-inner">
+                  <a class="feat-imglink" href="#"><img src="assets/pack-blue.jpg" alt="Family Pack of 5 Premium Dry Fruits I Blue I 750g I Combo Pack" width="300" height="300"></a>
+                </div></div>
+              </div>
+              <div class="feat-details">
+                <div class="feat-hptitle">
+                  <a class="feat-title" href="#">Family Pack of 5 Premium Dry Fruits I Blue I 750g I Combo Pack</a>
+                  <div class="feat-price"><span class="feat-money">Price - 1,599.00</span><br><span class="feat-mrp">(MRP Incl. all taxes)</span></div>
+                </div>
+                <div class="feat-addzone"></div>
+              </div>
+              <div class="feat-addtocart"><button class="feat-btn" type="button">Add to cart</button></div>
+            </article>
+          </div>
+          <div class="feat-item">
+            <article class="feat-card">
+              <div class="feat-imgwrap">
+                <div class="feat-zoom"><div class="feat-zoom-inner">
+                  <a class="feat-imglink" href="#"><img src="assets/pack-magenta.jpg" alt="Family Pack of 5 Premium Dry Fruits I Magenta I 750g I Dry Fruits Box" width="300" height="300"></a>
+                </div></div>
+              </div>
+              <div class="feat-details">
+                <div class="feat-hptitle">
+                  <a class="feat-title" href="#">Family Pack of 5 Premium Dry Fruits I Magenta I 750g I Dry Fruits Box</a>
+                  <div class="feat-price"><span class="feat-money">Price - 1,499.00</span><br><span class="feat-mrp">(MRP Incl. all taxes)</span></div>
+                </div>
+                <div class="feat-addzone"></div>
+              </div>
+              <div class="feat-addtocart"><button class="feat-btn" type="button">Add to cart</button></div>
+            </article>
+          </div>
+          <div class="feat-item">
+            <article class="feat-card">
+              <div class="feat-imgwrap">
+                <div class="feat-zoom"><div class="feat-zoom-inner">
+                  <a class="feat-imglink" href="#"><img src="assets/pack-purple.jpg" alt="Family Pack of 5 Premium Dry Fruits I Purple | 750g | Gift Pack" width="300" height="300"></a>
+                </div></div>
+              </div>
+              <div class="feat-details">
+                <div class="feat-hptitle">
+                  <a class="feat-title" href="#">Family Pack of 5 Premium Dry Fruits I Purple | 750g | Gift Pack</a>
+                  <div class="feat-price"><span class="feat-money">Price - 1,699.00</span><br><span class="feat-mrp">(MRP Incl. all taxes)</span></div>
+                </div>
+                <div class="feat-addzone"></div>
+              </div>
+              <div class="feat-addtocart"><button class="feat-btn" type="button">Add to cart</button></div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Sections 3 & 4 heading reveal — clones WOW.js (offset 0): hidden until the heading
+  // enters the viewport, then a 1-frame visibility flip (no fade/slide). On phones and
+  // with reduced motion the reference shows headings always.
+  (function () {
+    var headings = document.querySelectorAll('.feat-heading, .feat-subheading');
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function showAll() {
+      headings.forEach(function (h) { h.classList.add('is-visible'); });
+    }
+    if (reduced || window.innerWidth <= 767 || !('IntersectionObserver' in window)) {
+      showAll();
+    } else {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); }
+        });
+      }, { threshold: 0, rootMargin: '0px' });
+      headings.forEach(function (h) { io.observe(h); });
+    }
+    // Capture hook (used by reanimate verification).
+    window.__featShowAll = showAll;
+  })();
+</script>
 
 <script>
   // Hero slider — clones the reference Swiper behaviour (spec.md):
