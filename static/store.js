@@ -634,26 +634,3 @@ if (harvest) {
   };
   requestAnimationFrame(step);
 })();
-
-
-(() => {
-  if (!location.hostname.endsWith("github.io")) return;
-  document.addEventListener("click", (e) => {
-    const btn = e.target.closest("[data-cart]");
-    if (btn) {
-      e.preventDefault();
-      e.stopImmediatePropagation();
-      if (typeof toast === "function")
-        toast("Static UI preview — bag & checkout require the Django server.");
-    }
-  }, true);
-  document.addEventListener("submit", (e) => {
-    const f = e.target;
-    if (f.matches(".add, .pin, .join, .wholesale-form, form[method='post']")) {
-      e.preventDefault();
-      e.stopImmediatePropagation();
-      if (typeof toast === "function")
-        toast("Static UI preview — form submission requires the Django server.");
-    }
-  }, true);
-})();
