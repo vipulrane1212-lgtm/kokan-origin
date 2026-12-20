@@ -327,6 +327,49 @@ if (grid) {
   applyFilters();
 }
 
+document.addEventListener("change", (event) => {
+  const select = event.target.closest("[data-card-variant]");
+  if (!select) return;
+  const card = select.closest("[data-product-card]");
+  const opt = select.selectedOptions[0];
+  if (!card || !opt) return;
+  const priceEl = node("[data-card-price]", card);
+  if (priceEl) priceEl.textContent = money(Number(opt.dataset.price));
+});
+
+document.addEventListener("click", (event) => {
+  const btn = event.target.closest("[data-card-add]");
+  if (!btn || btn.disabled) return;
+  const card = btn.closest("[data-product-card]");
+  const product = data.products.find(({ id }) => id === btn.dataset.productId);
+  if (!product || !card) return;
+  const select = node("[data-card-variant]", card);
+  const variantId = select ? select.value : product.variants[0].id;
+  const variant = product.variants.find(({ id }) => id === variantId);
+  if (!variant || variant.stock === 0 || product.state === "sold-out") {
+    toast("This item is currently sold out.");
+    return;
+  }
+  const existing = cart
+    .filter((row) => row.id === product.id && row.variant === variant.id)
+    .reduce((sum, row) => sum + row.quantity, 0);
+  if (existing + 1 > variant.stock) {
+    toast("You have reached the sample stock limit.");
+    return;
+  }
+  cart = normalize(data, [
+    ...cart,
+    {
+      id: product.id,
+      variant: variant.id,
+      window: product.windows?.[0] || "",
+      quantity: 1,
+    },
+  ]);
+  persist();
+  openDialog("cart-drawer");
+});
+
 nodes("[data-quick-buybox]").forEach((box) => {
   const productId = box.dataset.quickBuybox;
   const product = data.products.find(({ id }) => id === productId);
